@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Business Development's 2026 Update on Covert Operations</title>
+<style>
+  :root{
+    --navy:#1F4788;
+    --body-text:#333333;
+    --charcoal:#333333;
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0;
+    padding:0;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  .slide{
+    position:relative;
+    width:100vw;
+    height:100vh;
+    overflow:hidden;
+    display:none;
+    flex-direction:column;
+    padding:50px 80px;
+  }
+  .slide.active{display:flex;}
+
+  /* Content slides */
+  .slide.content-slide{
+    background:#ffffff;
+    color:var(--body-text);
+    justify-content:flex-start;
+  }
+  .slide.content-slide h2{color:var(--navy);margin-top:46px;}
+
+  /* Divider / title slides */
+  .slide.divider-slide{
+    background:var(--charcoal);
+    color:#ffffff;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+  }
+  .slide.divider-slide h2{color:#ffffff;}
+
+  h2{
+    font-size:2.5em;
+    font-weight:700;
+    margin:0 0 40px 0;
+    line-height:1.2;
+    text-align:center;
+  }
+  h3{
+    font-size:1.4em;
+    font-weight:600;
+    margin:0 0 10px 0;
+  }
+  p, li{
+    font-size:1.1em;
+    line-height:1.5;
+    margin:0 0 8px 0;
+  }
+  ul{
+    margin:0 0 10px 0;
+    padding-left:1.1em;
+  }
+  ul ul{margin-top:6px;margin-bottom:6px;}
+  li li{font-size:1em;}
+  .accent{color:var(--navy);font-weight:700;}
+  .divider-slide .accent{color:#ffffff;}
+
+  /* Logos */
+  .logo-content{
+    position:absolute;
+    top:24px;
+    right:40px;
+    height:60px;
+    width:auto;
+  }
+  .logo-divider{
+    height:200px;
+    width:auto;
+    margin-bottom:28px;
+  }
+  .logo-hero{
+    max-width:78%;
+    max-height:58vh;
+    width:auto;
+    height:auto;
+    object-fit:contain;
+    margin-bottom:36px;
+  }
+
+  /* Tagline - content slides only */
+  .tagline{
+    position:absolute;
+    bottom:18px;
+    right:40px;
+    font-size:1em;
+    font-weight:600;
+    color:var(--navy);
+    padding:6px 16px;
+    border:2px solid var(--navy);
+    border-radius:6px;
+    background:#f4f6fa;
+  }
+
+  /* Navigation */
+  .nav{
+    position:fixed;
+    bottom:14px;
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    gap:14px;
+    align-items:center;
+    font-size:13px;
+    background:rgba(0,0,0,0.62);
+    color:#ffffff;
+    padding:6px 14px;
+    border-radius:20px;
+    z-index:1000;
+    font-family:inherit;
+  }
+  .nav button{
+    cursor:pointer;
+    border:1px solid rgba(255,255,255,0.4);
+    background:transparent;
+    color:#ffffff;
+    border-radius:4px;
+    padding:3px 10px;
+    font-size:13px;
+    font-family:inherit;
+  }
+  .nav button:hover{background:rgba(255,255,255,0.15);}
+  #slideCounter{min-width:52px;text-align:center;}
+
+  /* Table - Slide 2 */
+  table.adviser-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:1.1em;
+    margin-top:10px;
+  }
+  table.adviser-table th, table.adviser-table td{
+    text-align:left;
+    padding:9px 14px;
+    border-bottom:1px solid #dddddd;
+  }
+  table.adviser-table th{
+    color:var(--navy);
+    font-weight:700;
+    border-bottom:2px solid var(--navy);
+  }
+  .table-note{
+    margin-top:14px;
+    font-style:italic;
+    color:#555555;
+  }
+
+  /* Images */
+  .center-image-wrap{
+    flex:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:0;
+  }
+  .center-image-wrap img{
+    max-width:80%;
+    max-height:60vh;
+    object-fit:contain;
+    border-radius:8px;
+  }
+
+  /* Slide 4 - Maine click reveal */
+  #slide4-inner{cursor:pointer;flex:1;display:flex;flex-direction:column;min-height:0;}
+  .maine-reveal{opacity:0;transition:opacity 0.4s ease;}
+  .reveal-hint{font-size:0.85em;opacity:0.55;margin-top:14px;}
+
+  /* Two column layout (Slide 27) */
+  .two-col{
+    display:flex;
+    gap:40px;
+    flex:1;
+    min-height:0;
+  }
+  .col-box{
+    flex:1;
+    background:#f4f6fa;
+    border:6px solid var(--navy);
+    border-radius:6px;
+    padding:22px 26px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+  }
+  .col-box h3{color:var(--navy);}
+
+  /* Slide 15 - examples layout */
+  .examples-grid{
+    display:flex;
+    gap:36px;
+    flex:1;
+    min-height:0;
+  }
+  .examples-text{
+    flex:1.3;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    min-height:0;
+  }
+  .example-card{
+    background:#f4f6fa;
+    border-radius:6px;
+    padding:14px 18px;
+    font-size:0.92em;
+    line-height:1.35;
+  }
+  .example-card p{font-size:1em;margin:0 0 4px 0;}
+  .examples-image{
+    flex:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:0;
+  }
+  .examples-image img{
+    max-width:100%;
+    max-height:100%;
+    object-fit:contain;
+    border-radius:8px;
+  }
+
+  .flex-body{flex:1;display:flex;flex-direction:column;justify-content:flex-start;min-height:0;}
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1 -->
+<div class="slide divider-slide" id="slide1">
+  <img class="logo-hero" src="cfd_logo_dark.png" alt="CFD Companies logo">
+  <h2>Business Development's 2026 Update on Covert Operations</h2>
+  <svg viewBox="0 0 700 260" style="width:100%; max-width:600px; margin-top:30px;">
+    <rect x="275" y="10" width="150" height="60" rx="6" fill="#1F4788"/>
+    <text x="350" y="46" text-anchor="middle" fill="white" font-size="20" font-weight="700">Recruiting</text>
+    <line x1="350" y1="70" x2="150" y2="170" stroke="#1F4788" stroke-width="2"/>
+    <line x1="350" y1="70" x2="550" y2="170" stroke="#1F4788" stroke-width="2"/>
+    <rect x="75" y="170" width="150" height="60" rx="6" fill="#1F4788"/>
+    <text x="150" y="206" text-anchor="middle" fill="white" font-size="20" font-weight="700">Marketing</text>
+    <rect x="475" y="170" width="150" height="60" rx="6" fill="#1F4788"/>
+    <text x="550" y="206" text-anchor="middle" fill="white" font-size="20" font-weight="700">Onboarding</text>
+  </svg>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide content-slide" id="slide2">
+  <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
+  <h2>Advisers New to CFD in 2026</h2>
+  <table class="adviser-table">
+    <thead>
+      <tr><th>Name</th><th>YTD Production</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Joey Bates</td><td>$37,850.64</td></tr>
+      <tr><td>Michael Gray</td><td>$1,545.33</td></tr>
+      <tr><td>Wyatt Lalonde</td><td>$38,160.74</td></tr>
+      <tr><td>Mark Magruder</td><td>$32,754.77</td></tr>
+      <tr><td>Gary Oie</td><td>$69,735.59</td></tr>
+      <tr><td>Angel Sotomayor</td><td>$10,878.91</td></tr>
+      <tr><td>Brian Carlson</td><td>&mdash;</td></tr>
+      <tr><td>Bob Kretz</td><td>&mdash;</td></tr>
+    </tbody>
+  </table>
+  <p class="table-note">Feeling good about William Cannon.</p>
+  <div class="tagline">Serving Advisers Since 1982</div>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide content-slide" id="slide3">
+  <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
+  <h2>What's Happening in Maine?</h2>
+  <div class="center-image-wrap">
+    <img src="cfd_emerging_adviser_trip_maine.png" alt="Emerging adviser trip to Maine">
+  </div>
+  <div class="tagline">Serving Advisers Since 1982</div>
+</div>
+
+<!-- SLIDE 4 -->
+<div class="slide content-slide" id="slide4">
+  <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
+  <div id="slide4-inner" onclick="revealNextMaineItem(event)">
+    <h2>More Importantly, CFD is Growing in Maine</h2>
+    <ul style="list-style:none;padding-left:0;">
+      <li class="maine-reveal">Jake Oliver joined CFD in 2023, producing <span class="accent">$34,016.61</span></li>
+      <li class="maine-reveal">In 2025, Jake produced <span class="accent">$89,495.32</span> &mdash; a 163% increase</li>
+      <li class="maine-reveal">YTD, Jake has produced <span class="accent">$86,837.32</span>, on pace for <span class="accent">$173,674.64</span> &mdash; a 410.5% increase from year one</li>
+      <li class="maine-reveal">Damian Smith joined CFD in 2023 as a brand new adviser with <span class="accent">$0</span> in historical production</li>
+      <li class="maine-reveal">In 2025, Damian produced <span class="accent">$23,422.90</span></li>
+      <li class="maine-reveal">YTD, Damian has produced <span class="accent">$23,397.39</span>, on pace for <span class="accent">$46,794.78</span></li>
+    </ul>
+    <p class="reveal-hint">(click anywhere to continue)</p>
+  </div>
+  <div class="tagline">Serving Advisers Since 1982</div>
+</div>
+
+<!-- SLIDE 5 -->
+<div class="slide divider-slide" id="slide5">
+  <img class="logo-divider" src="cfd_logo_dark.png" alt="CFD Companies">
+  <h2>Competitive Landscape for Recruiting Independent Financial Advisers</h2>
+</div>
+
+<!-- SLIDE 6 -->
+<div class="slide content-slide" id="slide6">
+  <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
+  <h2>Transition Incentive/Assistance War</h2>
+  <div class="flex-body">
+    <ul>
+      <li>Cetera 150bps on books 60%+ advisory on forgivable note</li>
+      <li>Big firms: Raymond James 100%+, LPL 100%+, AMPF 125%, Kestra 100%+, CIR 85-100%</li>
+      <li>2022: 30%, 2024: 50%, rising</li>
+    </ul>
+  </div>
+  <div class="tagline">Serving Advisers Since 1982</div>
+</div>
+
+<!-- SLIDE 7 -->
+<div class="slide content-slide" id="slide7">
+  <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
+  <h2>EVERYONE attempted to poach Commonwealth Advisers</h2>
+  <div class="flex-body">
+    <p>For the advisers who did not accept their retention offer by LPL (most were just 30%&ndash;50%), the top three landing places were:</p>
+    <ul>
+      <li>Raymond James &mdash; 33%</li>
+      <li>Kestra &mdash; 19%</li>
+      <li>Cambridge &mdash; 11%</li>
+    </ul>
+  </div>
+  <div class="tagline">Serving Advisers Since 1982</div>
+</div>
+
+<!-- SLIDE 8 -->
+<div class="slide content-slide" id="slide8">
+  <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
+  <h2>Major Announcements</h2>
+  <div class="flex-body">
+    <ul>
+      <li>LPL: Fees lowered, waived at $250M AUM</li>
+      <li>OSAIC: 4bps, waived at $500M AUM</li>
+      <li>Multiple payout options, increased payouts</li>
+      <li>Retention/Acquisition:
+        <ul>
+          <li>Raymond James (affiliation/equity/notes)</li>
+          <li>Kestra (Bluespring)</li>
+          <li>Others (Cash+Salary)</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+  <div class="tagline">Serving Advisers Since 1982</div>
+</div>
+
+<!-- SLIDE 9 -->
+<div class="slide divider-slide" id="slide9">
+  <img class="logo-divider" src="cfd_logo_dark.png" alt="CFD Companies">
+  <h2>Putting CFD in a Position to Continue Growth</h2>
+</div>
+
+<!-- SLIDE 10 -->
+<div class="slide content-slide" id="slide10">
+  <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
+  <h2>What Data Tells Us About Current Adviser Priorities</h2>
+  <div class="flex-body">
+    <ul>
+      <li>92% of advisers/execs would switch firms over bad technology; 44% already have</li>
+      <li>For most established advisers, transition assistance/cash is paramount &mdash; particularly the ability to buy them out and help with continuity to new adviser(s)</li>
+      <li>Culture, in particular relationships with compliance, remains a priority</li>
+      <li>Knowing the "partner" is an intangible</li>
+    </ul>
+  </div>
+  <div class="tagline">Serving Advisers Since 1982</div>
+</div>
+
+<!-- SLIDE 11 -->
+<div class="slide content-slide" id="slide11">
+  <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
+  <h2>Where CFD Already Wins</h2>
+  <div class="flex-body">
+    <ul>
+      <li>Excel at personal relationships, including with executive leadership and compliance</li>
+      <li>Concierge-level service via 3:1 adviser-to-staff ratio and in-house money management options</li>
+      <li>Compliance team that looks to be progressive and identify ways to help advisers achieve their end goals</li>
+      <li>Pay &mdash; Adviser money delivered as received*</li>
+    </ul>
+  </div>
+  <div class="tagline">Serving Advisers Since 1982</div>
+</div>
+
+<!-- SLIDE 12 -->
+<div class="slide content-slide" id="slide12">
+  <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
+  <h2>Reframing How We Deliver This Messaging</h2>
+  <div class="flex-body">
+    <ol style="margin-left:20px;">
+      <li>Advisers roll right through the fluff in digital ads and don't open messages with similar fluff
+        <ul style="margin-top:6px;">
+          <li>Lose language like "not just a number" and similar language unless speaking to existing advisers</li>
+        </ul>
+      </li>
+      <li>Number-driven people are pulled in by hard, clear value propositions
+        <ul style="margin-top:6px;">
+          <li>Give real numbers and deliver in a way that makes us the pink unicorn in the crowd</li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+  <div class="tagline">Serving Advisers Since 1982</div>
+</div>
+
+<!-- SLIDE 13 -->
+<div class="slide content-slide" id="slide13">
+  <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
+  <h2>Example 1 &mdash; Support Line</h2>
+  <div class="examples-grid">
+    <div class="examples-text" style="flex:1.4;">
+      <p><strong>0 minutes = Current Adviser Support Line hold time at CFD Companies.</strong></p>
+      <p>That would seem to indicate a home office team that excels in speed and efficiency&hellip; or a phone tree that makes people give up.</p>
+      <p>The reality is much simpler. It's core to our philosophy to ensure enough humans employed to serve advisers so they don't spend time on hold. What would you do with extra time?</p>
+    </div>
+    <div class="examples-image">
+      <img src="cfd_flight_instructor_selfie.png" alt="CFD adviser flight instructor selfie">
+    </div>
+  </div>
+  <div class="tagline">Serving Advisers Since 1982</div>
+</div>
+
+<!-- SLIDE 14 -->
+<div class="slide content-slide" id="slide14">
+  <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
+  <h2>Example 2 &mdash; Support Tickets</h2>
+  <div class="flex-body">
+    <p><strong>0 = Number of support tickets submitted by CFD advisers to the home office this quarter.</strong></p>
+    <p>That's a little disingenuous. We don't have a support ticketing queue; we just have personal relationships with our financial advisers.</p>
+    <p>The average person will spend 1-5 years waiting in queue in lifetime (PR-agency consumer survey). Why should your broker/dealer and RIA take more of your life away? We would feel guilty doing that&hellip; for real.</p>
+  </div>
+  <div class="tagline">Serving Advisers Since 1982</div>
+</div>
+
+<!-- SLIDE 15 -->
+<div class="slide content-slide" id="slide15">
+  <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
+  <h2>Example 3 &mdash; Compliance</h2>
+  <div class="examples-grid">
+    <div class="examples-text">
+      <div class="example-card">
+        <p style="font-weight:700;margin-bottom:6px;">Example A</p>
+        <p>Dear Finis Consilium, CFA</p>
+        <p>We have reviewed your request. You CANNOT do that.</p>
+        <p>Love, Team Compliance - Let's Work Together!</p>
+      </div>
+      <div class="example-card">
+        <p style="font-weight:700;margin-bottom:6px;">Example B</p>
+        <p>Dear Finis Consilium, CFA</p>
+        <p>We have finished an initial review of your request. We would like some additional clarity, particularly about what you are hoping to accomplish as an end goal. We have put a link below for you to schedule a call with us at your earliest convenience. We look forward to figuring this out with you.</p>
+        <p>Love, CFD Compliance</p>
+        <p>p.s. We have included a picture of your compliance team, just in case you miss us as much as we miss you.</p>
+      </div>
+    </div>
+    <div class="examples-image">
+      <img src="cfd_compliance_team.jpg" alt="CFD compliance team">
+    </div>
+  </div>
+  <div class="tagline">Serving Advisers Since 1982</div>
+</div>
+
+<!-- SLIDE 16 -->
+<div class="slide divider-slide" id="slide16">
+  <img class="logo-divider" src="cfd_logo_dark.png" alt="CFD Companies">
+  <h2>Branding, Growth and Recruiting Strategy Refresh</h2>
+</div>
+
+<!-- SLIDE 17 -->
+<div class="slide content-slide" id="slide17">
+  <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
+  <h2>Multiple Channel Approach</h2>
+  <div class="flex-body">
+    <ul>
+      <li>Third-party marketing</li>
+      <li>Grow voices of CFD &mdash; Brent and recruiters
+        <ul>
+          <li>4-week LinkedIn Sprint for Brent voice launched this week</li>
+        </ul>
+      </li>
+      <li>Performance PR</li>
+    </ul>
+  </div>
+  <div class="tagline">Serving Advisers Since 1982</div>
+</div>
+
+<!-- SLIDE 18 -->
+<div class="slide content-slide" id="slide18">
+  <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
+  <h2>Three Parallel Channels</h2>
+  <h3>Performance PR Overview</h3>
+  <div class="flex-body">
+    <ul>
+      <li>Track 1A: Major Media Performance PR &mdash; Articles in WealthManagement, Forbes, Bloomberg, placed via affiliate networks (Impact, AWIN, Sovrn Commerce). Pay only when articles generate leads.</li>
+      <li>Track 1B: CPA Networks &mdash; MaxBounty &amp; Perform[cb]. Free to join. Thousands of affiliates actively promoting. Pay per lead.</li>
+      <li>Track 2: Creator Sponsorships &mdash; Newsletters, podcasts, YouTube, LinkedIn, TikTok. Pay flat-fee per placement. Reach advisor audiences.</li>
+    </ul>
+  </div>
+  <div class="tagline">Serving Advisers Since 1982</div>
+</div>
+
+<!-- SLIDE 19 -->
+<div class="slide content-slide" id="slide19">
+  <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
+  <h2>Track 1A: Major Media</h2>
+  <div class="flex-body">
+    <ul>
+      <li>The play: Partner via affiliate networks &mdash; Impact, AWIN, Sovrn Commerce &mdash; to place content in outlets like WealthManagement, Forbes, and Bloomberg. We only pay when content drives an actual lead.</li>
+      <li>Why it works: A story in Forbes has institutional weight. Pre-written, compliance-approved, zero work for the publication.</li>
+    </ul>
+  </div>
+  <div class="tagline">Serving Advisers Since 1982</div>
+</div>
+
+<!-- SLIDE 20 -->
+<div class="slide content-slide" id="slide20">
+  <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
+  <h2>Track 1B: CPA Networks</h2>
+  <div class="flex-body">
+    <ul>
+      <li>The play: Free to join. Networks promote our offer to their entire affiliate base &mdash; managed affiliate armies working on a performance basis. We only pay when they deliver.</li>
+      <li>MaxBounty: 30,000+ affiliates, financial services focus</li>
+      <li>Perform[cb]: Flexible payout models (CPL, CPA, CPS)</li>
+    </ul>
+  </div>
+  <div class="tagline">Serving Advisers Since 1982</div>
+</div>
+
+<!-- SLIDE 21 -->
+<div class="slide content-slide" id="slide21">
+  <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
+  <h2>Track 2: Creator Sponsorships</h2>
+  <div class="flex-body">
+    <ul>
+      <li>The play: Creators reach audiences major media can't. We buy reach to people already following finance/business creators, at a flat fee per placement.</li>
+      <li>Channels: Newsletters, Podcasts, YouTube, LinkedIn, TikTok</li>
+    </ul>
+  </div>
+  <div class="tagline">Serving Advisers Since 1982</div>
+</div>
+
+<!-- SLIDE 22 -->
+<div class="slide content-slide" id="slide22">
+  <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
+  <h2>The Goal</h2>
+  <div class="flex-body" style="align-items:center;text-align:center;">
+    <p style="font-style:italic;max-width:80%;">"We measure everything. We scale what works. We kill what doesn't."</p>
+  </div>
+  <div class="tagline">Serving Advisers Since 1982</div>
+</div>
+
+<!-- SLIDE 23 -->
+<div class="slide content-slide" id="slide23">
+  <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
+  <h2>Transition Improvements</h2>
+  <div class="flex-body">
+    <ul>
+      <li>Continue to iterate on the workflows</li>
+      <li>Information access and dissemination greatly improved already</li>
+      <li>Evaluate other options</li>
+      <li>Demo</li>
+    </ul>
+  </div>
+  <div class="tagline">Serving Advisers Since 1982</div>
+</div>
+
+<!-- SLIDE 24 -->
+<div class="slide divider-slide" id="slide24">
+  <img class="logo-divider" src="cfd_logo_dark.png" alt="CFD Companies">
+  <h2>Concluding Inflection Points</h2>
+</div>
+
+<!-- SLIDE 25 -->
+<div class="slide content-slide" id="slide25">
+  <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
+  <h2>Agile Evolution</h2>
+  <div class="flex-body">
+    <ul>
+      <li>BizDev as an example</li>
+      <li>Value proposition is real but so is the competitive disadvantage</li>
+      <li>As we continue to deliver, we must also begin to identify ways in which we can become more competitive in:
+        <ul>
+          <li>Transition Assistance &mdash; Additional Rev / Reallocated Rev / Creative Financing</li>
+          <li>Fee Compression at Scale &mdash; Our biggest threat to retention and a major hurdle in recruiting</li>
+          <li>Unified/Cohesive Technology &mdash; On adviser AND client side - discussions need to be happening</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+  <div class="tagline">Serving Advisers Since 1982</div>
+</div>
+
+<!-- SLIDE 26 -->
+<div class="slide content-slide" id="slide26">
+  <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
+  <h2>Revisiting SuperFans</h2>
+  <div class="flex-body">
+    <ul>
+      <li>Our biggest wins consistently involve referrals - adviser, vendor, personal network</li>
+      <li>We need to find more ways to trigger emotional connection with our advisers - cards/social call outs/intentional thank yous/apparel - similar to KA</li>
+      <li>Everyone hunt for stories that we put on blast - adviser stories / vendor stories / staff stories</li>
+      <li>Check Ins - either leverage Team CFD or a cycle for executive leadership</li>
+    </ul>
+  </div>
+  <div class="tagline">Serving Advisers Since 1982</div>
+</div>
+
+<!-- SLIDE 27 -->
+<div class="slide content-slide" id="slide27">
+  <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
+  <h2>Challenge the Status Quo and Continue to be Progressive</h2>
+  <div class="two-col">
+    <div class="col-box">
+      <h3>Must Remain Tech Forward</h3>
+      <ul>
+        <li>78% of advisers* state failing to adopt AI within 3-5 years puts them at a competitive disadvantage (InspereX)</li>
+        <li>82% of advisers* plan to use AI specifically for middle- and back-office processes (eMoney Advisor)</li>
+        <li>70% of all advisers* actively use AI, rising to 84%* among those managing over $351M (InspereX)</li>
+        <li>63% of independent advisers* currently use AI, primarily in early experimentation phases (Charles Schwab)</li>
+      </ul>
+    </div>
+    <div class="col-box">
+      <h3>The Marketing Advantage</h3>
+      <ul>
+        <li>70% of financial services marketers* are actively increasing their budgets for social media advertising and digital display (Innovid / Mediaocean 2026 Outlook)</li>
+        <li>89% of financial firms are increasing investments in influencer marketing to humanize their digital presence (Innovid / Mediaocean 2026 Outlook)</li>
+        <li>83% of consumers prioritize reading online reviews and evaluating an adviser's digital reputation when choosing a professional (Wealthtender Study)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tagline">Serving Advisers Since 1982</div>
+</div>
+
+<!-- SLIDE 28 -->
+<div class="slide divider-slide" id="slide28">
+  <img class="logo-divider" src="cfd_logo_dark.png" alt="CFD Companies">
+  <p style="font-style:italic;max-width:70%;">"Businesses will fall into two categories - those who are great at AI and those who went out of business because they didn't understand AI"</p>
+  <p style="opacity:0.8;margin-bottom:24px;">~ Mark Cuban on the Good Investor Podcast</p>
+  <h2 style="margin-bottom:6px;">Thank You</h2>
+  <p>and you're welcome</p>
+</div>
+
+<!-- NAV -->
+<div class="nav">
+  <button onclick="prevSlide()">&larr; Prev</button>
+  <span id="slideCounter">1 / 28</span>
+  <button onclick="nextSlide()">Next &rarr;</button>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  let currentSlide = 0;
+
+  function showSlide(i){
+    if(i < 0) i = 0;
+    if(i > slides.length - 1) i = slides.length - 1;
+    slides.forEach(s => s.classList.remove('active'));
+    currentSlide = i;
+    slides[currentSlide].classList.add('active');
+    document.getElementById('slideCounter').textContent = (currentSlide + 1) + ' / ' + slides.length;
+  }
+  function nextSlide(){ showSlide(currentSlide + 1); }
+  function prevSlide(){ showSlide(currentSlide - 1); }
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowRight' || e.key === 'PageDown'){ nextSlide(); }
+    else if(e.key === 'ArrowLeft' || e.key === 'PageUp'){ prevSlide(); }
+  });
+
+  // Maine click-reveal (Slide 4)
+  let maineRevealIndex = 0;
+  function revealNextMaineItem(e){
+    if(e) e.stopPropagation();
+    const items = document.querySelectorAll('#slide4 .maine-reveal');
+    if(maineRevealIndex < items.length){
+      items[maineRevealIndex].style.opacity = 1;
+      maineRevealIndex++;
+    }
+  }
+
+  showSlide(0);
+</script>
+
+</body>
+</html>
