@@ -2,673 +2,397 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Business Development's 2026 Update on Covert Operations</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CFD Companies — BRI Presentation (Working Deck)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
+  /* Same system as template.html — see that file for the full palette/font rationale. */
   :root{
-    --navy:#1F4788;
-    --body-text:#333333;
-    --charcoal:#333333;
+    --mint:#00CC99;
+    --mint-dark:#00946F;
+    --ink:#0B1A16;
+    --body-text:#212529;
+    --hairline:#dfe3e1;
+    --panel:#f4f8f6;
+    --serif:'Playfair Display', Georgia, 'Times New Roman', serif;
+    --sans:'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   }
   *{box-sizing:border-box;}
-  html,body{
-    margin:0;
-    padding:0;
-    width:100%;
-    height:100%;
-    overflow:hidden;
-    font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  }
-  .slide{
-    position:relative;
-    width:100vw;
-    height:100vh;
-    overflow:hidden;
-    display:none;
-    flex-direction:column;
-    padding:50px 80px;
-  }
+  html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:var(--sans);color:var(--body-text);}
+  .slide{position:relative;width:100vw;height:100vh;overflow:hidden;display:none;flex-direction:column;padding:56px 84px;}
   .slide.active{display:flex;}
-
-  /* Content slides */
-  .slide.content-slide{
-    background:#ffffff;
-    color:var(--body-text);
-    justify-content:flex-start;
-  }
-  .slide.content-slide h2{color:var(--navy);margin-top:46px;}
-
-  /* Divider / title slides */
-  .slide.divider-slide{
-    background:var(--charcoal);
-    color:#ffffff;
-    justify-content:center;
-    align-items:center;
-    text-align:center;
-  }
+  .slide.content-slide{background:#ffffff;justify-content:flex-start;}
+  .slide.content-slide h2{color:var(--ink);}
+  .slide.divider-slide{background:linear-gradient(160deg, #050a08 0%, #0B1A16 55%, #0f2921 100%);color:#ffffff;justify-content:center;align-items:center;text-align:center;}
   .slide.divider-slide h2{color:#ffffff;}
-
-  h2{
-    font-size:2.5em;
-    font-weight:700;
-    margin:0 0 40px 0;
-    line-height:1.2;
-    text-align:center;
-  }
-  h3{
-    font-size:1.4em;
-    font-weight:600;
-    margin:0 0 10px 0;
-  }
-  p, li{
-    font-size:1.1em;
-    line-height:1.5;
-    margin:0 0 8px 0;
-  }
-  ul{
-    margin:0 0 10px 0;
-    padding-left:1.1em;
-  }
+  .slide.divider-slide .eyebrow{color:var(--mint);}
+  h2{font-family:var(--serif);font-size:2.3em;font-weight:700;margin:0 0 32px 0;line-height:1.2;text-align:center;}
+  .slide.content-slide h2{font-size:1.9em;margin-bottom:20px;}
+  h3{font-family:var(--serif);font-size:1.3em;font-weight:500;margin:0 0 10px 0;color:var(--ink);}
+  p, li{font-size:1.05em;line-height:1.5;margin:0 0 8px 0;}
+  ul{margin:0 0 8px 0;padding-left:1.1em;}
   ul ul{margin-top:6px;margin-bottom:6px;}
-  li li{font-size:1em;}
-  .accent{color:var(--navy);font-weight:700;}
-  .divider-slide .accent{color:#ffffff;}
-
-  /* Logos */
-  .logo-content{
-    position:absolute;
-    top:24px;
-    right:40px;
-    height:60px;
-    width:auto;
-  }
-  .logo-divider{
-    height:200px;
-    width:auto;
-    margin-bottom:28px;
-  }
-  .logo-hero{
-    max-width:78%;
-    max-height:58vh;
-    width:auto;
-    height:auto;
-    object-fit:contain;
-    margin-bottom:36px;
-  }
-
-  /* Tagline - content slides only */
-  .tagline{
-    position:absolute;
-    bottom:18px;
-    right:40px;
-    font-size:1em;
-    font-weight:600;
-    color:var(--navy);
-    padding:6px 16px;
-    border:2px solid var(--navy);
-    border-radius:6px;
-    background:#f4f6fa;
-  }
-
-  /* Navigation */
-  .nav{
-    position:fixed;
-    bottom:14px;
-    left:50%;
-    transform:translateX(-50%);
-    display:flex;
-    gap:14px;
-    align-items:center;
-    font-size:13px;
-    background:rgba(0,0,0,0.62);
-    color:#ffffff;
-    padding:6px 14px;
-    border-radius:20px;
-    z-index:1000;
-    font-family:inherit;
-  }
-  .nav button{
-    cursor:pointer;
-    border:1px solid rgba(255,255,255,0.4);
-    background:transparent;
-    color:#ffffff;
-    border-radius:4px;
-    padding:3px 10px;
-    font-size:13px;
-    font-family:inherit;
-  }
-  .nav button:hover{background:rgba(255,255,255,0.15);}
+  .eyebrow{font-family:var(--sans);text-transform:uppercase;letter-spacing:.14em;font-size:.8em;font-weight:700;color:var(--mint-dark);margin-bottom:14px;text-align:center;}
+  .accent{color:var(--mint-dark);font-weight:700;}
+  .divider-slide .accent{color:var(--mint);}
+  .logo-content{position:absolute;top:28px;right:44px;height:34px;width:auto;}
+  .logo-hero{max-width:50%;max-height:20vh;width:auto;height:auto;object-fit:contain;margin-bottom:36px;}
+  .citation{position:absolute;bottom:26px;left:84px;right:84px;font-size:.68em;line-height:1.5;color:#6b7770;border-top:1px solid var(--hairline);padding-top:10px;}
+  .citation a{color:var(--mint-dark);text-decoration:none;}
+  .citation a:hover{text-decoration:underline;}
+  .citation .flag{color:#b3541e;font-weight:700;}
+  .divider-slide .citation{color:rgba(255,255,255,.55);border-top-color:rgba(255,255,255,.2);}
+  .divider-slide .citation a{color:var(--mint);}
+  .tagline{position:absolute;bottom:26px;right:44px;font-size:.85em;font-weight:500;color:var(--mint-dark);padding:6px 16px;border:1px solid var(--mint-dark);background:var(--panel);}
+  .nav{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:14px;align-items:center;font-size:13px;background:rgba(11,26,22,0.85);color:#fff;padding:6px 14px;border-radius:20px;z-index:1000;font-family:var(--sans);}
+  .nav button{cursor:pointer;border:1px solid rgba(255,255,255,0.4);background:transparent;color:#fff;border-radius:4px;padding:3px 10px;font-size:13px;font-family:inherit;}
+  .nav button:hover{background:var(--mint);border-color:var(--mint);color:var(--ink);}
   #slideCounter{min-width:52px;text-align:center;}
 
-  /* Table - Slide 2 */
-  table.adviser-table{
-    width:100%;
-    border-collapse:collapse;
-    font-size:1.1em;
-    margin-top:10px;
-  }
-  table.adviser-table th, table.adviser-table td{
-    text-align:left;
-    padding:9px 14px;
-    border-bottom:1px solid #dddddd;
-  }
-  table.adviser-table th{
-    color:var(--navy);
-    font-weight:700;
-    border-bottom:2px solid var(--navy);
-  }
-  .table-note{
-    margin-top:14px;
-    font-style:italic;
-    color:#555555;
-  }
+  .flex-body{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0;}
+  .multi-col{display:flex;gap:28px;flex:1;min-height:0;}
+  .col-box{flex:1;background:var(--panel);border-top:4px solid var(--mint);padding:22px 24px;display:flex;flex-direction:column;justify-content:flex-start;min-width:0;}
+  .col-box h3{color:var(--ink);}
+  .col-box .col-num{font-family:var(--serif);font-size:2em;font-weight:700;color:var(--mint-dark);line-height:1;margin-bottom:8px;}
+  .col-box p, .col-box li{font-size:.92em;}
 
-  /* Images */
-  .center-image-wrap{
-    flex:1;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    min-height:0;
-  }
-  .center-image-wrap img{
-    max-width:80%;
-    max-height:60vh;
-    object-fit:contain;
-    border-radius:8px;
-  }
+  /* Stat / big-number slide */
+  .stat-grid{flex:1;display:flex;gap:36px;align-items:stretch;min-height:0;}
+  .stat-box{flex:1;background:var(--panel);border-top:4px solid var(--mint);padding:32px 28px;display:flex;flex-direction:column;justify-content:center;text-align:center;}
+  .stat-number{font-family:var(--serif);font-size:3em;font-weight:700;color:var(--ink);line-height:1;margin-bottom:10px;}
+  .stat-label{font-size:1em;color:var(--body-text);}
 
-  /* Slide 4 - Maine click reveal */
-  #slide4-inner{cursor:pointer;flex:1;display:flex;flex-direction:column;min-height:0;}
-  .maine-reveal{opacity:0;transition:opacity 0.4s ease;}
-  .reveal-hint{font-size:0.85em;opacity:0.55;margin-top:14px;}
+  /* Quote slide */
+  .quote-wrap{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+  .quote-wrap p.quote-text{font-family:var(--serif);font-style:italic;font-size:1.7em;max-width:80%;line-height:1.4;margin-bottom:20px;}
+  .quote-attribution{font-size:1em;opacity:.75;}
 
-  /* Two column layout (Slide 27) */
-  .two-col{
-    display:flex;
-    gap:40px;
-    flex:1;
-    min-height:0;
-  }
-  .col-box{
-    flex:1;
-    background:#f4f6fa;
-    border:6px solid var(--navy);
-    border-radius:6px;
-    padding:22px 26px;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-  }
-  .col-box h3{color:var(--navy);}
+  /* Image-only / media slides */
+  .media-grid{display:flex;gap:32px;flex:1;min-height:0;align-items:center;}
+  .media-image{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;height:100%;}
+  .media-image img{max-width:100%;max-height:100%;object-fit:contain;}
+  .media-image .placeholder{width:100%;height:100%;min-height:220px;background:var(--panel);border:1px dashed #b7c4bd;display:flex;align-items:center;justify-content:center;color:#6b7770;font-size:.9em;text-align:center;padding:20px;}
+  .full-image-slide .media-image{max-height:70vh;}
 
-  /* Slide 15 - examples layout */
-  .examples-grid{
-    display:flex;
-    gap:36px;
-    flex:1;
-    min-height:0;
-  }
-  .examples-text{
-    flex:1.3;
-    display:flex;
-    flex-direction:column;
-    gap:14px;
-    min-height:0;
-  }
-  .example-card{
-    background:#f4f6fa;
-    border-radius:6px;
-    padding:14px 18px;
-    font-size:0.92em;
-    line-height:1.35;
-  }
-  .example-card p{font-size:1em;margin:0 0 4px 0;}
-  .examples-image{
-    flex:1;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    min-height:0;
-  }
-  .examples-image img{
-    max-width:100%;
-    max-height:100%;
-    object-fit:contain;
-    border-radius:8px;
-  }
+  /* Ad-critique cards */
+  .ad-card{flex:1;display:flex;flex-direction:column;min-width:0;}
+  .ad-card .placeholder{width:100%;height:150px;background:var(--panel);border:1px dashed #b7c4bd;display:flex;align-items:center;justify-content:center;color:#6b7770;font-size:.82em;text-align:center;padding:16px;margin-bottom:10px;}
+  .ad-card h3{font-size:1.02em;margin-bottom:4px;}
+  .ad-card p{font-size:.78em;line-height:1.32;}
+  .ad-card .placeholder img{width:100%;height:100%;object-fit:contain;}
+  .ad-card .placeholder iframe{width:100%;height:100%;border:0;}
+  .ad-card-video{flex:1;min-height:0;}
+  .ad-card-video .placeholder{height:100%;flex:1;}
+  .ad-card-video h3{font-size:1.15em;margin-top:8px;}
+  .ad-card-video p{font-size:.9em;}
 
-  .flex-body{flex:1;display:flex;flex-direction:column;justify-content:flex-start;min-height:0;}
+  /* Single ad-per-slide layout */
+  .ad-solo{align-items:center;gap:14px;min-height:0;}
+  .ad-solo img{max-width:60%;max-height:52vh;object-fit:contain;}
+  .ad-solo iframe{width:64%;aspect-ratio:16/9;border:0;max-height:52vh;}
+  .ad-solo h3{margin:4px 0 0 0;text-align:center;}
+  .ad-solo p{text-align:center;max-width:70%;}
+
+  /* Revenue breakdown mini-cards */
+  .rev-breakdown .col-box{padding:16px 18px;}
+  .rev-breakdown .col-num{font-size:1.5em;margin-bottom:4px;}
+  .rev-breakdown h3{font-size:1em;margin-bottom:4px;}
+  .rev-breakdown p{font-size:.82em;line-height:1.35;margin:0;}
+  .callout{font-size:.98em;line-height:1.45;margin:6px 0;}
 </style>
 </head>
 <body>
 
-<!-- SLIDE 1 -->
-<div class="slide divider-slide" id="slide1">
-  <img class="logo-hero" src="cfd_logo_dark.png" alt="CFD Companies logo">
-  <h2>Business Development's 2026 Update on Covert Operations</h2>
-  <svg viewBox="0 0 700 260" style="width:100%; max-width:600px; margin-top:30px;">
-    <rect x="275" y="10" width="150" height="60" rx="6" fill="#1F4788"/>
-    <text x="350" y="46" text-anchor="middle" fill="white" font-size="20" font-weight="700">Recruiting</text>
-    <line x1="350" y1="70" x2="150" y2="170" stroke="#1F4788" stroke-width="2"/>
-    <line x1="350" y1="70" x2="550" y2="170" stroke="#1F4788" stroke-width="2"/>
-    <rect x="75" y="170" width="150" height="60" rx="6" fill="#1F4788"/>
-    <text x="150" y="206" text-anchor="middle" fill="white" font-size="20" font-weight="700">Marketing</text>
-    <rect x="475" y="170" width="150" height="60" rx="6" fill="#1F4788"/>
-    <text x="550" y="206" text-anchor="middle" fill="white" font-size="20" font-weight="700">Onboarding</text>
-  </svg>
+<!-- SLIDE 1 — TITLE -->
+<div class="slide divider-slide active" id="s1">
+  <img class="logo-hero" src="cfd_logo_dark.png" alt="CFD Companies">
+  <h2>A Bad Atheist's Perspective on BRI or Ethically Conscious Investing (ECI)</h2>
+  <div class="eyebrow">A Covert Operation</div>
+  <p style="opacity:.75;max-width:70%;">Zachary W. Covert<br>President of Second, Third and 53rd Chances</p>
 </div>
 
-<!-- SLIDE 2 -->
-<div class="slide content-slide" id="slide2">
+<!-- SLIDE 2 — BRI / ECI Presentation Goals (intro) -->
+<div class="slide content-slide" id="s2">
   <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
-  <h2>Advisers New to CFD in 2026</h2>
-  <table class="adviser-table">
-    <thead>
-      <tr><th>Name</th><th>YTD Production</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>Joey Bates</td><td>$37,850.64</td></tr>
-      <tr><td>Michael Gray</td><td>$1,545.33</td></tr>
-      <tr><td>Wyatt Lalonde</td><td>$38,160.74</td></tr>
-      <tr><td>Mark Magruder</td><td>$32,754.77</td></tr>
-      <tr><td>Gary Oie</td><td>$69,735.59</td></tr>
-      <tr><td>Angel Sotomayor</td><td>$10,878.91</td></tr>
-      <tr><td>Brian Carlson</td><td>&mdash;</td></tr>
-      <tr><td>Bob Kretz</td><td>&mdash;</td></tr>
-    </tbody>
-  </table>
-  <p class="table-note">Feeling good about William Cannon.</p>
-  <div class="tagline">Serving Advisers Since 1982</div>
-</div>
-
-<!-- SLIDE 3 -->
-<div class="slide content-slide" id="slide3">
-  <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
-  <h2>What's Happening in Maine?</h2>
-  <div class="center-image-wrap">
-    <img src="cfd_emerging_adviser_trip_maine.png" alt="Emerging adviser trip to Maine">
-  </div>
-  <div class="tagline">Serving Advisers Since 1982</div>
-</div>
-
-<!-- SLIDE 4 -->
-<div class="slide content-slide" id="slide4">
-  <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
-  <div id="slide4-inner" onclick="revealNextMaineItem(event)">
-    <h2>More Importantly, CFD is Growing in Maine</h2>
-    <ul style="list-style:none;padding-left:0;">
-      <li class="maine-reveal">Jake Oliver joined CFD in 2023, producing <span class="accent">$34,016.61</span></li>
-      <li class="maine-reveal">In 2025, Jake produced <span class="accent">$89,495.32</span> &mdash; a 163% increase</li>
-      <li class="maine-reveal">YTD, Jake has produced <span class="accent">$86,837.32</span>, on pace for <span class="accent">$173,674.64</span> &mdash; a 410.5% increase from year one</li>
-      <li class="maine-reveal">Damian Smith joined CFD in 2023 as a brand new adviser with <span class="accent">$0</span> in historical production</li>
-      <li class="maine-reveal">In 2025, Damian produced <span class="accent">$23,422.90</span></li>
-      <li class="maine-reveal">YTD, Damian has produced <span class="accent">$23,397.39</span>, on pace for <span class="accent">$46,794.78</span></li>
-    </ul>
-    <p class="reveal-hint">(click anywhere to continue)</p>
-  </div>
-  <div class="tagline">Serving Advisers Since 1982</div>
-</div>
-
-<!-- SLIDE 5 -->
-<div class="slide divider-slide" id="slide5">
-  <img class="logo-divider" src="cfd_logo_dark.png" alt="CFD Companies">
-  <h2>Competitive Landscape for Recruiting Independent Financial Advisers</h2>
-</div>
-
-<!-- SLIDE 6 -->
-<div class="slide content-slide" id="slide6">
-  <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
-  <h2>Transition Incentive/Assistance War</h2>
+  <h2>BRI / ECI Presentation Goals</h2>
   <div class="flex-body">
     <ul>
-      <li>Cetera 150bps on books 60%+ advisory on forgivable note</li>
-      <li>Big firms: Raymond James 100%+, LPL 100%+, AMPF 125%, Kestra 100%+, CIR 85-100%</li>
-      <li>2022: 30%, 2024: 50%, rising</li>
+      <li>Never to attempt to convince any person</li>
+      <li>Encourage advisers to engage with clients about tenets central to their identity, and to do so without bias or unintentional persuasion</li>
+      <li>Hopefully, we can learn from my story</li>
     </ul>
   </div>
-  <div class="tagline">Serving Advisers Since 1982</div>
 </div>
 
-<!-- SLIDE 7 -->
-<div class="slide content-slide" id="slide7">
+<!-- SLIDE 3 — MUGSHOT A -->
+<div class="slide content-slide full-image-slide" id="s3">
   <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
-  <h2>EVERYONE attempted to poach Commonwealth Advisers</h2>
-  <div class="flex-body">
-    <p>For the advisers who did not accept their retention offer by LPL (most were just 30%&ndash;50%), the top three landing places were:</p>
-    <ul>
-      <li>Raymond James &mdash; 33%</li>
-      <li>Kestra &mdash; 19%</li>
-      <li>Cambridge &mdash; 11%</li>
-    </ul>
+  <div class="media-grid">
+    <div class="media-image"><img src="mugshot_slide2_clean.png" alt="Mugshot photo"></div>
   </div>
-  <div class="tagline">Serving Advisers Since 1982</div>
 </div>
 
-<!-- SLIDE 8 -->
-<div class="slide content-slide" id="slide8">
+<!-- SLIDE 4 — MUGSHOT B -->
+<div class="slide content-slide full-image-slide" id="s4">
   <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
-  <h2>Major Announcements</h2>
-  <div class="flex-body">
-    <ul>
-      <li>LPL: Fees lowered, waived at $250M AUM</li>
-      <li>OSAIC: 4bps, waived at $500M AUM</li>
-      <li>Multiple payout options, increased payouts</li>
-      <li>Retention/Acquisition:
-        <ul>
-          <li>Raymond James (affiliation/equity/notes)</li>
-          <li>Kestra (Bluespring)</li>
-          <li>Others (Cash+Salary)</li>
-        </ul>
-      </li>
-    </ul>
+  <div class="media-grid">
+    <div class="media-image"><img src="mugshot_slide3_clean.png" alt="Mugshot photo, alternate crop"></div>
   </div>
-  <div class="tagline">Serving Advisers Since 1982</div>
 </div>
 
-<!-- SLIDE 9 -->
-<div class="slide divider-slide" id="slide9">
-  <img class="logo-divider" src="cfd_logo_dark.png" alt="CFD Companies">
-  <h2>Putting CFD in a Position to Continue Growth</h2>
-</div>
-
-<!-- SLIDE 10 -->
-<div class="slide content-slide" id="slide10">
+<!-- SLIDE 5 — Understand: The Consumers (alcohol, original deck) -->
+<div class="slide content-slide" id="s5">
   <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
-  <h2>What Data Tells Us About Current Adviser Priorities</h2>
+  <h2>Understand<br><span style="font-size:.6em;">The Consumers</span></h2>
   <div class="flex-body">
     <ul>
-      <li>92% of advisers/execs would switch firms over bad technology; 44% already have</li>
-      <li>For most established advisers, transition assistance/cash is paramount &mdash; particularly the ability to buy them out and help with continuity to new adviser(s)</li>
-      <li>Culture, in particular relationships with compliance, remains a priority</li>
-      <li>Knowing the "partner" is an intangible</li>
+      <li>The heaviest-drinking <span class="accent">10% of Americans</span> account for roughly <span class="accent">60%</span> of all alcohol sold</li>
+      <li><span class="accent">Underage drinkers account for 8.6%</span> of all alcohol sold</li>
+      <li><span class="accent">42.6% of people with bipolar disorder</span> meet lifetime criteria for alcohol use disorder, vs. 16.7% in the general population</li>
+      <li>Among people already diagnosed with alcohol dependence, <span class="accent">54% have had a lifetime anxiety disorder</span> and 34% a lifetime personality disorder</li>
     </ul>
   </div>
-  <div class="tagline">Serving Advisers Since 1982</div>
+  <div class="citation">Sources: Philip J. Cook, <em>Paying the Tab</em> (Princeton University Press), analysis of NIAAA-funded NESARC survey data — reported in <a href="https://www.washingtonpost.com/">The Washington Post</a> and <a href="https://www.smithsonianmag.com/smart-news/ten-percent-americans-drink-half-booze-180952857/">Smithsonian</a>. Foster et al. 2021 (UNC/Johns Hopkins/BU, NIAAA-funded), 2016 data — <a href="https://sph.unc.edu/sph-news/study-reveals-17-5-billion-business-of-underage-drinking/">sph.unc.edu</a>. NIAAA, "Mental Health Issues: Alcohol Use Disorder and Common Co-occurring Conditions" — <a href="https://www.niaaa.nih.gov/health-professionals-communities/core-resource-on-alcohol/mental-health-issues-alcohol-use-disorder-and-common-co-occurring-conditions">niaaa.nih.gov</a>. NESARC comorbidity analysis — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3767413/">pmc.ncbi.nlm.nih.gov</a>. The bipolar/comorbidity bullets are prevalence rates (how much more likely a diagnosed group is to have AUD), not a share of total alcohol sales.</div>
 </div>
 
-<!-- SLIDE 11 -->
-<div class="slide content-slide" id="slide11">
+<!-- SLIDE 6 — Understand: The Damage (alcohol, original deck) -->
+<div class="slide content-slide" id="s6">
   <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
-  <h2>Where CFD Already Wins</h2>
+  <h2>Understand<br><span style="font-size:.6em;">The Damage</span></h2>
   <div class="flex-body">
     <ul>
-      <li>Excel at personal relationships, including with executive leadership and compliance</li>
-      <li>Concierge-level service via 3:1 adviser-to-staff ratio and in-house money management options</li>
-      <li>Compliance team that looks to be progressive and identify ways to help advisers achieve their end goals</li>
-      <li>Pay &mdash; Adviser money delivered as received*</li>
+      <li><span class="accent">~178,000 deaths/year</span> — nearly 500 Americans a day — more than double all opioid overdose deaths combined, including fentanyl</li>
+      <li><span class="accent">$249B</span> in economic costs (2010 data — most recent full national CDC estimate available)</li>
+      <li><span class="accent">$17.5B</span> in alcohol industry revenue from underage drinkers (2016)</li>
+      <li>Root cause of <span class="accent">20.3% of all deaths</span>, ages 20-49</li>
     </ul>
   </div>
-  <div class="tagline">Serving Advisers Since 1982</div>
+  <div class="citation">Sources: CDC, alcohol-attributable deaths (2020-2022 est., most recent available) — <a href="https://www.niaaa.nih.gov/alcohols-effects-health/alcohol-topics-z/alcohol-facts-and-statistics/alcohol-related-emergencies-and-deaths-united-states">niaaa.nih.gov</a>. Opioid/fentanyl overdose totals, CDC/NIDA 2023 — <a href="https://nida.nih.gov/research-topics/trends-statistics/overdose-death-rates">nida.nih.gov</a>. Sacks et al., "2010 National and State Costs of Excessive Alcohol Consumption," CDC/<em>Am J Prev Med</em> — <a href="https://pubmed.ncbi.nlm.nih.gov/26477807/">pubmed.ncbi.nlm.nih.gov</a>. Foster et al. 2021 (UNC/Johns Hopkins/BU, NIAAA-funded) — <a href="https://sph.unc.edu/sph-news/study-reveals-17-5-billion-business-of-underage-drinking/">sph.unc.edu</a>. Esser et al., CDC/<em>JAMA Network Open</em>, 2022 — <a href="https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2798004">jamanetwork.com</a>.</div>
 </div>
 
-<!-- SLIDE 12 -->
-<div class="slide content-slide" id="slide12">
+<!-- SLIDE 7 — Math: Isn't that a capital loss? (original deck) -->
+<div class="slide content-slide" id="s7">
   <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
-  <h2>Reframing How We Deliver This Messaging</h2>
-  <div class="flex-body">
-    <ol style="margin-left:20px;">
-      <li>Advisers roll right through the fluff in digital ads and don't open messages with similar fluff
-        <ul style="margin-top:6px;">
-          <li>Lose language like "not just a number" and similar language unless speaking to existing advisers</li>
-        </ul>
-      </li>
-      <li>Number-driven people are pulled in by hard, clear value propositions
-        <ul style="margin-top:6px;">
-          <li>Give real numbers and deliver in a way that makes us the pink unicorn in the crowd</li>
-        </ul>
-      </li>
-    </ol>
-  </div>
-  <div class="tagline">Serving Advisers Since 1982</div>
-</div>
-
-<!-- SLIDE 13 -->
-<div class="slide content-slide" id="slide13">
-  <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
-  <h2>Example 1 &mdash; Support Line</h2>
-  <div class="examples-grid">
-    <div class="examples-text" style="flex:1.4;">
-      <p><strong>0 minutes = Current Adviser Support Line hold time at CFD Companies.</strong></p>
-      <p>That would seem to indicate a home office team that excels in speed and efficiency&hellip; or a phone tree that makes people give up.</p>
-      <p>The reality is much simpler. It's core to our philosophy to ensure enough humans employed to serve advisers so they don't spend time on hold. What would you do with extra time?</p>
-    </div>
-    <div class="examples-image">
-      <img src="cfd_flight_instructor_selfie.png" alt="CFD adviser flight instructor selfie">
-    </div>
-  </div>
-  <div class="tagline">Serving Advisers Since 1982</div>
-</div>
-
-<!-- SLIDE 14 -->
-<div class="slide content-slide" id="slide14">
-  <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
-  <h2>Example 2 &mdash; Support Tickets</h2>
-  <div class="flex-body">
-    <p><strong>0 = Number of support tickets submitted by CFD advisers to the home office this quarter.</strong></p>
-    <p>That's a little disingenuous. We don't have a support ticketing queue; we just have personal relationships with our financial advisers.</p>
-    <p>The average person will spend 1-5 years waiting in queue in lifetime (PR-agency consumer survey). Why should your broker/dealer and RIA take more of your life away? We would feel guilty doing that&hellip; for real.</p>
-  </div>
-  <div class="tagline">Serving Advisers Since 1982</div>
-</div>
-
-<!-- SLIDE 15 -->
-<div class="slide content-slide" id="slide15">
-  <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
-  <h2>Example 3 &mdash; Compliance</h2>
-  <div class="examples-grid">
-    <div class="examples-text">
-      <div class="example-card">
-        <p style="font-weight:700;margin-bottom:6px;">Example A</p>
-        <p>Dear Finis Consilium, CFA</p>
-        <p>We have reviewed your request. You CANNOT do that.</p>
-        <p>Love, Team Compliance - Let's Work Together!</p>
-      </div>
-      <div class="example-card">
-        <p style="font-weight:700;margin-bottom:6px;">Example B</p>
-        <p>Dear Finis Consilium, CFA</p>
-        <p>We have finished an initial review of your request. We would like some additional clarity, particularly about what you are hoping to accomplish as an end goal. We have put a link below for you to schedule a call with us at your earliest convenience. We look forward to figuring this out with you.</p>
-        <p>Love, CFD Compliance</p>
-        <p>p.s. We have included a picture of your compliance team, just in case you miss us as much as we miss you.</p>
-      </div>
-    </div>
-    <div class="examples-image">
-      <img src="cfd_compliance_team.jpg" alt="CFD compliance team">
-    </div>
-  </div>
-  <div class="tagline">Serving Advisers Since 1982</div>
-</div>
-
-<!-- SLIDE 16 -->
-<div class="slide divider-slide" id="slide16">
-  <img class="logo-divider" src="cfd_logo_dark.png" alt="CFD Companies">
-  <h2>Branding, Growth and Recruiting Strategy Refresh</h2>
-</div>
-
-<!-- SLIDE 17 -->
-<div class="slide content-slide" id="slide17">
-  <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
-  <h2>Multiple Channel Approach</h2>
+  <h2>Math<br><span style="font-size:.6em;">Isn't that a capital loss?</span></h2>
   <div class="flex-body">
     <ul>
-      <li>Third-party marketing</li>
-      <li>Grow voices of CFD &mdash; Brent and recruiters
-        <ul>
-          <li>4-week LinkedIn Sprint for Brent voice launched this week</li>
-        </ul>
-      </li>
-      <li>Performance PR</li>
+      <li>Federal alcohol excise tax revenue: <span class="accent">$11.1B</span> (FY2023 — distilled spirits $6.77B, beer $3.28B, wine $1.07B)</li>
+      <li><span class="accent">$249B</span> in CDC-estimated economic cost dwarfs that entire tax take, by design of the comparison</li>
     </ul>
   </div>
-  <div class="tagline">Serving Advisers Since 1982</div>
+  <div class="citation">Sources: TTB (Alcohol and Tobacco Tax and Trade Bureau), Statistical Release: Tax Collections, FY2023. Figure corroborated via Congressional Research Service, "Alcohol Excise Taxes: An Overview," R48181 (Sept. 2024) — <a href="https://www.congress.gov/crs-product/R48181">congress.gov</a>.</div>
 </div>
 
-<!-- SLIDE 18 -->
-<div class="slide content-slide" id="slide18">
+<!-- SLIDE 8 — Modern ad targeting: AB InBev "Merry Christmas" -->
+<div class="slide content-slide" id="s8">
   <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
-  <h2>Three Parallel Channels</h2>
-  <h3>Performance PR Overview</h3>
-  <div class="flex-body">
-    <ul>
-      <li>Track 1A: Major Media Performance PR &mdash; Articles in WealthManagement, Forbes, Bloomberg, placed via affiliate networks (Impact, AWIN, Sovrn Commerce). Pay only when articles generate leads.</li>
-      <li>Track 1B: CPA Networks &mdash; MaxBounty &amp; Perform[cb]. Free to join. Thousands of affiliates actively promoting. Pay per lead.</li>
-      <li>Track 2: Creator Sponsorships &mdash; Newsletters, podcasts, YouTube, LinkedIn, TikTok. Pay flat-fee per placement. Reach advisor audiences.</li>
-    </ul>
+  <h2>Evidence is in the ads</h2>
+  <div class="flex-body ad-solo">
+    <img src="budweiser_santa_hat.png" alt="AB InBev &quot;Merry Christmas&quot; print ad — a beer glass with foam styled as a Santa hat">
   </div>
-  <div class="tagline">Serving Advisers Since 1982</div>
+  <div class="citation">Source: "Merry Christmas," InBev, agency Draft FCB Ulka (New Delhi, India), December 2008 — <a href="https://www.adsoftheworld.com/campaigns/merry-christmas-18766162-d9c7-4ae2-b97a-c1e1ada1eed2">adsoftheworld.com</a>.</div>
 </div>
 
-<!-- SLIDE 19 -->
-<div class="slide content-slide" id="slide19">
+<!-- SLIDE 9 — Modern ad targeting: Fireball Adult Trick-or-Treat Bag -->
+<div class="slide content-slide" id="s9">
   <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
-  <h2>Track 1A: Major Media</h2>
-  <div class="flex-body">
-    <ul>
-      <li>The play: Partner via affiliate networks &mdash; Impact, AWIN, Sovrn Commerce &mdash; to place content in outlets like WealthManagement, Forbes, and Bloomberg. We only pay when content drives an actual lead.</li>
-      <li>Why it works: A story in Forbes has institutional weight. Pre-written, compliance-approved, zero work for the publication.</li>
-    </ul>
+  <h2>Evidence is in the ads</h2>
+  <div class="flex-body ad-solo">
+    <img src="fireball_candy_pack.jpg" alt="Fireball Adult Trick-or-Treat bag">
   </div>
-  <div class="tagline">Serving Advisers Since 1982</div>
+  <div class="citation">Source: <a href="https://advertisinglaw.fkks.com/post/102i75b/discus-says-fireball-whiskys-adult-trick-or-treat-promotion-violates-its-guide">advertisinglaw.fkks.com</a>.</div>
 </div>
 
-<!-- SLIDE 20 -->
-<div class="slide content-slide" id="slide20">
+<!-- SLIDE 10 — Modern ad targeting: Heineken video -->
+<div class="slide content-slide" id="s10">
   <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
-  <h2>Track 1B: CPA Networks</h2>
-  <div class="flex-body">
-    <ul>
-      <li>The play: Free to join. Networks promote our offer to their entire affiliate base &mdash; managed affiliate armies working on a performance basis. We only pay when they deliver.</li>
-      <li>MaxBounty: 30,000+ affiliates, financial services focus</li>
-      <li>Perform[cb]: Flexible payout models (CPL, CPA, CPS)</li>
-    </ul>
+  <h2>Evidence is in the ads</h2>
+  <div class="flex-body ad-solo" style="margin-bottom:28px;">
+    <iframe src="https://www.youtube.com/embed/dmXh5EQTnGM" title="Heineken - Return to the Office" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
   </div>
-  <div class="tagline">Serving Advisers Since 1982</div>
+  <div class="citation">Source: <a href="https://www.youtube.com/watch?v=dmXh5EQTnGM">youtube.com</a>.</div>
 </div>
 
-<!-- SLIDE 21 -->
-<div class="slide content-slide" id="slide21">
+<!-- SLIDE 11 — The Default Option Isn't Neutral -->
+<div class="slide content-slide" id="s11">
   <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
-  <h2>Track 2: Creator Sponsorships</h2>
-  <div class="flex-body">
-    <ul>
-      <li>The play: Creators reach audiences major media can't. We buy reach to people already following finance/business creators, at a flat fee per placement.</li>
-      <li>Channels: Newsletters, Podcasts, YouTube, LinkedIn, TikTok</li>
-    </ul>
-  </div>
-  <div class="tagline">Serving Advisers Since 1982</div>
-</div>
-
-<!-- SLIDE 22 -->
-<div class="slide content-slide" id="slide22">
-  <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
-  <h2>The Goal</h2>
-  <div class="flex-body" style="align-items:center;text-align:center;">
-    <p style="font-style:italic;max-width:80%;">"We measure everything. We scale what works. We kill what doesn't."</p>
-  </div>
-  <div class="tagline">Serving Advisers Since 1982</div>
-</div>
-
-<!-- SLIDE 23 -->
-<div class="slide content-slide" id="slide23">
-  <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
-  <h2>Transition Improvements</h2>
-  <div class="flex-body">
-    <ul>
-      <li>Continue to iterate on the workflows</li>
-      <li>Information access and dissemination greatly improved already</li>
-      <li>Evaluate other options</li>
-      <li>Demo</li>
-    </ul>
-  </div>
-  <div class="tagline">Serving Advisers Since 1982</div>
-</div>
-
-<!-- SLIDE 24 -->
-<div class="slide divider-slide" id="slide24">
-  <img class="logo-divider" src="cfd_logo_dark.png" alt="CFD Companies">
-  <h2>Concluding Inflection Points</h2>
-</div>
-
-<!-- SLIDE 25 -->
-<div class="slide content-slide" id="slide25">
-  <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
-  <h2>Agile Evolution</h2>
-  <div class="flex-body">
-    <ul>
-      <li>BizDev as an example</li>
-      <li>Value proposition is real but so is the competitive disadvantage</li>
-      <li>As we continue to deliver, we must also begin to identify ways in which we can become more competitive in:
-        <ul>
-          <li>Transition Assistance &mdash; Additional Rev / Reallocated Rev / Creative Financing</li>
-          <li>Fee Compression at Scale &mdash; Our biggest threat to retention and a major hurdle in recruiting</li>
-          <li>Unified/Cohesive Technology &mdash; On adviser AND client side - discussions need to be happening</li>
-        </ul>
-      </li>
-    </ul>
-  </div>
-  <div class="tagline">Serving Advisers Since 1982</div>
-</div>
-
-<!-- SLIDE 26 -->
-<div class="slide content-slide" id="slide26">
-  <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
-  <h2>Revisiting SuperFans</h2>
-  <div class="flex-body">
-    <ul>
-      <li>Our biggest wins consistently involve referrals - adviser, vendor, personal network</li>
-      <li>We need to find more ways to trigger emotional connection with our advisers - cards/social call outs/intentional thank yous/apparel - similar to KA</li>
-      <li>Everyone hunt for stories that we put on blast - adviser stories / vendor stories / staff stories</li>
-      <li>Check Ins - either leverage Team CFD or a cycle for executive leadership</li>
-    </ul>
-  </div>
-  <div class="tagline">Serving Advisers Since 1982</div>
-</div>
-
-<!-- SLIDE 27 -->
-<div class="slide content-slide" id="slide27">
-  <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
-  <h2>Challenge the Status Quo and Continue to be Progressive</h2>
-  <div class="two-col">
+  <h2>The Default Option Isn't Neutral</h2>
+  <div class="multi-col" style="margin-bottom:32px;">
     <div class="col-box">
-      <h3>Must Remain Tech Forward</h3>
-      <ul>
-        <li>78% of advisers* state failing to adopt AI within 3-5 years puts them at a competitive disadvantage (InspereX)</li>
-        <li>82% of advisers* plan to use AI specifically for middle- and back-office processes (eMoney Advisor)</li>
-        <li>70% of all advisers* actively use AI, rising to 84%* among those managing over $351M (InspereX)</li>
-        <li>63% of independent advisers* currently use AI, primarily in early experimentation phases (Charles Schwab)</li>
-      </ul>
+      <div class="col-num">1</div>
+      <h3>Ownership</h3>
+      <p>Stock owners are rewarded by participating in the profit of companies.</p>
     </div>
     <div class="col-box">
-      <h3>The Marketing Advantage</h3>
-      <ul>
-        <li>70% of financial services marketers* are actively increasing their budgets for social media advertising and digital display (Innovid / Mediaocean 2026 Outlook)</li>
-        <li>89% of financial firms are increasing investments in influencer marketing to humanize their digital presence (Innovid / Mediaocean 2026 Outlook)</li>
-        <li>83% of consumers prioritize reading online reviews and evaluating an adviser's digital reputation when choosing a professional (Wealthtender Study)</li>
-      </ul>
+      <div class="col-num">2</div>
+      <h3>A Vote of Confidence</h3>
+      <p>Most publicly traded companies structure executive compensation with stock packages and additional stock options. This gives leadership a vested interest in the company's profit and growth — but it also means that buying the stock is, in effect, a vote of confidence in that leadership.</p>
+    </div>
+    <div class="col-box">
+      <div class="col-num">3</div>
+      <h3>Index and Broad Market Funds Fund the Defense</h3>
+      <p>Vanguard, BlackRock, and State Street — the "Big Three" — are the <span class="accent">largest shareholder in ~88% of S&amp;P 500 companies</span>, holding ~22.2% of S&amp;P 500 market value (up from 13.5% in 2008) — and cast <span class="accent">about one-quarter of all votes</span> at S&amp;P 500 annual meetings, voting almost as a single bloc. These asset managers vote <span class="accent">98.7% of the time</span> according to the recommendations of executive leadership.</p>
     </div>
   </div>
-  <div class="tagline">Serving Advisers Since 1982</div>
+  <div class="citation">Sources: Bebchuk &amp; Hirst, "The Specter of the Giant Three," NBER WP 25914 — <a href="https://www.nber.org/papers/w25914">nber.org</a>. Pearl Meyer 2025 S&amp;P 500 proxy analysis (equity-heavy exec pay) — <a href="https://pearlmeyer.com/insights-and-research/article/executive-compensation-highlights-first-100-sp-500-proxy-filers-2025">pearlmeyer.com</a>. Big Three's 98.7% management-support rate: Morningstar, "US Proxy-Voting Trends: 2025 in Review" (Lindsey Stewart) — <a href="https://www.morningstar.com/sustainable-investing/proxy-voting-asset-managers-increased-their-support-management-2025">morningstar.com</a>.</div>
 </div>
 
-<!-- SLIDE 28 -->
-<div class="slide divider-slide" id="slide28">
-  <img class="logo-divider" src="cfd_logo_dark.png" alt="CFD Companies">
-  <p style="font-style:italic;max-width:70%;">"Businesses will fall into two categories - those who are great at AI and those who went out of business because they didn't understand AI"</p>
-  <p style="opacity:0.8;margin-bottom:24px;">~ Mark Cuban on the Good Investor Podcast</p>
-  <h2 style="margin-bottom:6px;">Thank You</h2>
-  <p>and you're welcome</p>
+<!-- SLIDE 12 — SECTION DIVIDER -->
+<div class="slide divider-slide" id="s12">
+  <h2>So what can we really do?</h2>
+</div>
+
+<!-- SLIDE 13 — SECTION DIVIDER -->
+<div class="slide divider-slide" id="s13">
+  <h2>Talk About Porn</h2>
+  <p style="opacity:.75;font-size:1.3em;">obviously</p>
+</div>
+
+<!-- SLIDE 14 — Understand: The Consumer (porn — addiction / escalation research) -->
+<div class="slide content-slide" id="s14">
+  <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
+  <h2>Understand<br><span style="font-size:.6em;">The Consumer</span></h2>
+  <div class="flex-body">
+    <ul>
+      <li><span class="accent">11% of men and 3% of women</span> nationally showed "some agreement" with self-identifying as "addicted to pornography" (3% and 1% respectively "strongly agreed")</li>
+      <li>Escalation is a measured, documented pattern in large-sample research — both <em>quantitative</em> (more time viewing) and <em>qualitative</em> (progressively more "extreme" content) tolerance show up as central, connected mechanisms of problematic use</li>
+      <li>A 2026 study of young men found that those who kept escalating toward unusual or niche content were also more likely to encounter or search for material involving minors — a real, measurable link</li>
+      <li>That study relied on self-reported search history for illegal content — a category people are well-documented to under-report, given the obvious legal and social risk of admitting to it</li>
+    </ul>
+  </div>
+  <div class="citation">Sources: Grubbs et al., "Self-reported addiction to pornography in a nationally representative sample," <em>Journal of Behavioral Addictions</em>, 2019 (N=2,075) — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7044607/">pmc.ncbi.nlm.nih.gov</a>. De Roos &amp; Willkomm, "Crossing the Line: Factors Associated With Escalating Pornography Use," <em>Journal of Interpersonal Violence</em>, 2026 (N=228) — <a href="https://journals.sagepub.com/doi/10.1177/08862605261462151">journals.sagepub.com</a>. Network-analysis escalation/tolerance study, <em>Addictive Behaviors</em> (N=2,300, US/UK) — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7616041/">pmc.ncbi.nlm.nih.gov</a>. <span class="flag">Note:</span> the 2026 study's self-reported rate of deliberate CSAM searching (under 1%) was removed from this slide as likely understated — see slide 15's victim counts and slide 16's 706,000-flagged-video count for scale drawn from records rather than self-report.</div>
+</div>
+
+<!-- SLIDE 15 — Understand: The Damage (porn — victims, reported vs. estimated) -->
+<div class="slide content-slide" id="s15">
+  <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
+  <h2>Understand<br><span style="font-size:.6em;">The Damage</span></h2>
+  <div class="flex-body">
+    <ul>
+      <li><span class="accent">23% of porn-using men under 35</span> reported some sexual dysfunction with a "highly significant relationship" between porn-viewing time and worsening sexual dysfunction</li>
+      <li>It's not just the women in the videos — women report feeling <span class="accent">pressured by partners to act like porn performers</span> in real life.</li>
+      <li>Nearly <span class="accent">1 in 3 women</span> in relationships say they worry their partner is more interested in porn than them</li>
+      <li>Women describe these encounters as physically and emotionally uncomfortable — something they <span class="accent">dread</span>, not something they want</li>
+    </ul>
+    <p style="text-align:center;font-family:var(--serif);font-weight:500;opacity:.65;margin:10px 0;">The Pornhub Story</p>
+    <ul>
+      <li><span class="accent">~300 women and girls</span> have filed suit against Pornhub/MindGeek since 2020, across 25 separate lawsuits</li>
+      <li>Two federal class actions (N.D. Alabama, C.D. California) have been certified on behalf of everyone under 18 who appeared in Pornhub-hosted content since Feb 12, 2011 — Bloomberg Law describes the potential class as reaching "<span class="accent">potentially thousands</span>" of victims</li>
+      <li>Broader advocacy estimates put the true number in the tens of thousands — a claim repeated widely but one this author could not trace to a verifiable primary court document; treat as an upper-bound estimate, not a confirmed count</li>
+    </ul>
+  </div>
+  <div class="citation">Sources: EAU (European Association of Urology) 2020 Congress study, N=3,267 — <a href="https://www.urotoday.com/conference-highlights/eau-2020/press-releases/123014-more-porn-worse-erectile-function.html">urotoday.com</a>. Women's pressure/performance claim: qualitative study, <em>Journal of Sex &amp; Marital Therapy</em>, 2024 (N=30 women, UK/Greece) — <a href="https://www.tandfonline.com/doi/full/10.1080/0092623X.2024.2302375">tandfonline.com</a> — small sample, treat as illustrative of a documented pattern, not a population-wide percentage. "1 in 3" stat: Wheatley Institute, National Couples and Pornography Survey, 2021 — <a href="https://wheatley.byu.edu/national-couples-and-pornography-survey-2021">wheatley.byu.edu</a>. Newsweek, "Pornhub Is Still a Crime Scene, Even After Its Rebrand" — <a href="https://www.newsweek.com/pornhub-still-crime-scene-even-after-its-rebrand-opinion-1927282">newsweek.com</a> (opinion piece; underlying primary source for the ~300/25-lawsuits figure not independently confirmed). Bloomberg Law, "Second Pornhub Sex-Trafficking Case Certified as Class Action," Dec 2023 — <a href="https://news.bloomberglaw.com/tech-and-telecom-law/second-pornhub-sex-trafficking-case-certified-as-class-action">news.bloomberglaw.com</a>. TopClassActions, on <em>Doe No. 1, et al. v. MG Freesites LTD, et al.</em>, N.D. Ala. Case No. 7:21-cv-00220 — <a href="https://topclassactions.com/lawsuit-settlements/sexual-assault-abuse/pornhub-says-videos-of-sexual-abuse-on-its-platform-are-not-its-legal-responsibility/">topclassactions.com</a>.</div>
+</div>
+
+<!-- SLIDE 16 — Understand: The Math (porn) -->
+<div class="slide content-slide" id="s16">
+  <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
+  <h2>Understand<br><span style="font-size:.6em;">The Math</span></h2>
+  <div class="flex-body">
+    <ul>
+      <li><span class="accent">706,000 videos</span> flagged by users for depicting rape or sexual abuse of children, as of May 2020 — per internal company records, unsealed by a court filing error</li>
+      <li>A flagged video could be reported <span class="accent">15-16 times</span> without triggering a single moderator review</li>
+      <li>Site-wide searches for "girls under18" or "14yo" each returned <span class="accent">100,000+ videos</span>; "13yo" returned <span class="accent">155,000</span></li>
+      <li>~80 moderators worldwide covered every MindGeek site — <span class="accent">Facebook employed 15,000</span></li>
+      <li>External watchdog reporting (Internet Watch Foundation) had logged only <span class="accent">118 instances</span> over nearly three years — a fraction of the internal 706,000 count</li>
+      <li>After the investigation: total videos on the site dropped from 13.5 million to under 3 million, a <span class="accent">~78% purge</span> of unverified-user uploads</li>
+    </ul>
+  </div>
+  <div class="citation">Sources: Nicholas Kristof, "The Children of Pornhub," <em>New York Times</em>, Dec 4, 2020 — <a href="https://www.bishop-accountability.org/news2020/11_12/2020_12_04_Kristof_TheChildren.htm">nytimes.com (mirror)</a>. Washington Examiner, on unsealed internal court documents — <a href="https://www.washingtonexaminer.com/news/2448580/pornhub-had-roadblock-for-reviewing-potential-child-sexual-content-documents-show/">washingtonexaminer.com</a>. WRAL/AP, on the post-investigation purge — <a href="https://www.wral.com/pornhub-removes-a-majority-of-its-videos-after-investigation-reveals-child-abuse/19430526/">wral.com</a>.</div>
+</div>
+
+<!-- SLIDE 17 — The Takedown -->
+<div class="slide content-slide" id="s17">
+  <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
+  <h2>The Takedown</h2>
+  <div class="flex-body">
+    <ul>
+      <li><strong>December 4, 2020:</strong> Nicholas Kristof's <em>New York Times</em> investigation, "The Children of Pornhub," exposes the site hosting rape and child sexual abuse videos — triggering public outrage and a wave of advertiser and payment-processor scrutiny</li>
+      <li>Bill Ackman — CEO, Pershing Square Capital Management (<span class="accent">$9.05B in net assets</span>, year-end 2020) — personally texted the CEOs of Visa and Mastercard after reading Kristof's column, leading to the initial cutoff days later</li>
+      <li>He then tracked that Visa/Mastercard had quietly reactivated B2B payments for ad purchases and "premium" subscriptions on MindGeek sites — by his own account, <span class="accent">~90% of MindGeek's revenue</span> kept flowing through despite the public "ban"</li>
+      <li>August 2022: Ackman posted on Twitter specifically calling out Visa's continued facilitation via MindGeek/Pornhub — directly preceding Visa suspending <strong>TrafficJunky</strong>, the ad affiliate network, days later, alongside the court ruling</li>
+    </ul>
+  </div>
+  <div class="citation">Sources: Nicholas Kristof, "The Children of Pornhub," <em>New York Times</em>, Dec 4, 2020 — <a href="https://www.bishop-accountability.org/news2020/11_12/2020_12_04_Kristof_TheChildren.htm">nytimes.com (mirror)</a>. Michelle Celarier, "Bill Ackman Sent a Text to the CEO of Mastercard" — <a href="https://michellecelarier.com/2021/06/18/bill-ackman-sent-a-text-to-the-ceo-of-mastercard-what-happened-next-is-a-parable-for-esg/">michellecelarier.com</a>. Fortune, Aug 2, 2022 — <a href="https://fortune.com/2022/08/02/bill-ackman-visa-pornhub-mindgeek-lawsuit-child-porn/">fortune.com</a>. CNN, Dec 2020 (Discover) — <a href="https://edition.cnn.com/2020/12/14/business/mastercard-visa-discover-pornhub">cnn.com</a>. CNBC, Aug 4 2022 (TrafficJunky) — <a href="https://www.cnbc.com/2022/08/04/visa-suspends-card-payments-for-ad-purchases-on-pornhub-and-mindgeek-amid-controversy.html">cnbc.com</a>. Pershing Square Holdings 2020 Annual Report — <a href="https://assets.pershingsquareholdings.com/2021/03/29100010/Pershing-Square-Holdings-Ltd.-2020-Annual-Report.pdf">pershingsquareholdings.com</a>.</div>
+</div>
+
+<!-- SLIDE 18 — The Aftermath After Report -->
+<div class="slide content-slide" id="s18">
+  <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
+  <h2>The Aftermath After Report</h2>
+  <div class="flex-body">
+    <ul>
+      <li><strong>Why did Visa/Mastercard keep processing payments, even after the first PR hit in Dec 2020?</strong> For them, this was essentially an accounting error — a rounding error in a system that processes billions of dollars a day.</li>
+      <li><strong>The digital merchant processing reality:</strong> a high-risk merchant processor processes the transaction &rarr; the cardholder's issuing bank approves it &rarr; Visa/Mastercard executes the network transaction. A cut of every dollar spent is split among all three.</li>
+    </ul>
+    <div class="multi-col rev-breakdown" style="flex:0 0 auto;margin:6px 0 12px;">
+      <div class="col-box">
+        <div class="col-num">~3.0%</div>
+        <h3>High-Risk Merchant Processor</h3>
+        <p>~$13.8M of $460M (2018) — the largest cut, pricing in chargeback and legal risk</p>
+      </div>
+      <div class="col-box">
+        <div class="col-num">~1.85%</div>
+        <h3>Card-Issuing Bank</h3>
+        <p>~$8.5M of $460M — standard interchange, not elevated just because the merchant is high-risk</p>
+      </div>
+      <div class="col-box">
+        <div class="col-num">0.13-0.15%</div>
+        <h3>Visa / Mastercard</h3>
+        <p><span class="accent">Just $598K-$690K</span> — their own network fee is a sliver of the total</p>
+      </div>
+    </div>
+    <p class="callout">Conventional thinking says go after the issuing banks. That's not what Ackman did.</p>
+  </div>
+  <div class="citation">The 3-way revenue split above is this author's own worked example, applying published industry rate ranges (high-risk merchant processing: 4-7%+; standard interchange: 1.5-3.5%; Visa/Mastercard network assessment fee: 0.13-0.15%) to MindGeek's disclosed 2018 revenue. Checked specifically for a self-dealing angle (major advertisers or Visa/MC's own products appearing within TrafficJunky) — found none; the one "major brand" lead (Wish) was a fabricated relationship Wish itself denied. Sources: Semafor, "Inside Pornhub's Finances," 2023 (2018 revenue figure) — <a href="https://www.semafor.com/article/07/27/2023/inside-pornhubs-finances">semafor.com</a>. Merchant Cost Consulting, on interchange vs. assessment fees — <a href="https://merchantcostconsulting.com/lower-credit-card-processing-fees/interchange-vs-assessments/">merchantcostconsulting.com</a>.</div>
+</div>
+
+<!-- SLIDE 19 — Francis of Assisi closing quote (original deck) -->
+<div class="slide content-slide full-image-slide" id="s19">
+  <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
+  <div class="quote-wrap">
+    <p class="quote-text">"Start by doing what's necessary; then do what's possible; and suddenly you are doing the impossible."</p>
+    <p class="quote-attribution">— Francis of Assisi</p>
+  </div>
+  <div class="tagline">[ CFD tagline goes here ]</div>
+</div>
+
+<!-- SLIDE 20 — Example Language -->
+<div class="slide content-slide" id="s20">
+  <img class="logo-content" src="cfd_logo.png" alt="CFD Companies">
+  <h2>Example Language</h2>
+  <div class="flex-body">
+    <ul>
+      <li>How would you define a return on your investments?</li>
+      <li>Tell me what you would include in your definition of a successful investment strategy beyond monetary returns, if anything.</li>
+      <li>Is there anything about you, or anything for which you are passionate, that I need to make certain I honor in your investment strategy? What I'm talking about here could be rooted in your religious identity, social activism, environmental concerns, or even a personal commitment to full scope sobriety like me.</li>
+      <li>Are any of such concerns so important that you'd be OK with a lesser return on your investments knowing that we are not acting contrary to your beliefs?</li>
+      <li>My goal is to make certain that my money is always best positioned to make a positive impact looking forward, while never creating regret about the footprints I've left behind.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- SLIDE 21 — Closing (intro-slide template) -->
+<div class="slide divider-slide" id="s21">
+  <img class="logo-hero" src="cfd_logo_dark.png" alt="CFD Companies">
+  <h2>"God doesn't protect us from knives sweetheart. That's why God gave us other people."</h2>
+  <p style="opacity:.75;font-size:.9em;margin:-16px 0 24px;"><em>Anxious People</em> — Fredrik Backman</p>
+  <div class="eyebrow">This Has Been a Presentation of Covert Information</div>
+  <p style="opacity:.75;max-width:70%;">Your time and future discretion are appreciated</p>
 </div>
 
 <!-- NAV -->
 <div class="nav">
   <button onclick="prevSlide()">&larr; Prev</button>
-  <span id="slideCounter">1 / 28</span>
+  <span id="slideCounter">1 / 21</span>
   <button onclick="nextSlide()">Next &rarr;</button>
 </div>
 
 <script>
   const slides = document.querySelectorAll('.slide');
   let currentSlide = 0;
-
   function showSlide(i){
     if(i < 0) i = 0;
     if(i > slides.length - 1) i = slides.length - 1;
@@ -679,23 +403,10 @@
   }
   function nextSlide(){ showSlide(currentSlide + 1); }
   function prevSlide(){ showSlide(currentSlide - 1); }
-
   document.addEventListener('keydown', function(e){
     if(e.key === 'ArrowRight' || e.key === 'PageDown'){ nextSlide(); }
     else if(e.key === 'ArrowLeft' || e.key === 'PageUp'){ prevSlide(); }
   });
-
-  // Maine click-reveal (Slide 4)
-  let maineRevealIndex = 0;
-  function revealNextMaineItem(e){
-    if(e) e.stopPropagation();
-    const items = document.querySelectorAll('#slide4 .maine-reveal');
-    if(maineRevealIndex < items.length){
-      items[maineRevealIndex].style.opacity = 1;
-      maineRevealIndex++;
-    }
-  }
-
   showSlide(0);
 </script>
 
